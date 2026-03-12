@@ -1,102 +1,58 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:background="?android:attr/windowBackground"
+    android:paddingTop="24dp"
+    android:paddingBottom="48dp"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="20dp">
 
-        <EditText 
-            android:id="@+id/etName" 
-            android:layout_width="match_parent" 
-            android:layout_height="wrap_content" 
-            android:hint="Participant Full Name" 
-            android:inputType="textPersonName" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Event Registration"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
+            android:layout_marginBottom="20dp"/>
 
-        <EditText 
-            android:id="@+id/etPhone" 
-            android:layout_width="match_parent" 
-            android:layout_height="wrap_content" 
-            android:hint="Phone Number" 
-            android:inputType="phone" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_background"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-        <EditText 
-            android:id="@+id/etEmail" 
-            android:layout_width="match_parent" 
-            android:layout_height="wrap_content" 
-            android:hint="Email Address" 
-            android:inputType="textEmailAddress" />
+            <EditText android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Full Name" android:textColor="?android:attr/textColorPrimary" android:textColorHint="?android:attr/textColorSecondary" android:background="@drawable/input_background" android:layout_marginBottom="12dp" android:inputType="textPersonName"/>
+            <EditText android:id="@+id/etPhone" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Phone Number" android:textColor="?android:attr/textColorPrimary" android:background="@drawable/input_background" android:layout_marginBottom="12dp" android:inputType="phone"/>
+            <EditText android:id="@+id/etEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Email Address" android:textColor="?android:attr/textColorPrimary" android:background="@drawable/input_background" android:layout_marginBottom="16dp" android:inputType="textEmailAddress"/>
 
-        <TextView 
-            android:layout_width="wrap_content" 
-            android:layout_height="wrap_content" 
-            android:text="Select Event Type:" 
-            android:layout_marginTop="12dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Event Details" android:textStyle="bold" android:textColor="?attr/colorPrimary" android:layout_marginBottom="8dp"/>
+            
+            <Spinner android:id="@+id/spEventType" android:layout_width="match_parent" android:layout_height="50dp" android:background="@drawable/input_background" android:layout_marginBottom="12dp"/>
+            
+            <Button android:id="@+id/btnDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Select Event Date" android:backgroundTint="?attr/colorSurface" android:textColor="?android:attr/textColorPrimary" android:layout_marginBottom="12dp"/>
 
-        <Spinner 
-            android:id="@+id/spEventType" 
-            android:layout_width="match_parent" 
-            android:layout_height="wrap_content" />
+            <RadioGroup android:id="@+id/rgGender" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="16dp">
+                <RadioButton android:id="@+id/rbMale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Male" android:textColor="?android:attr/textColorPrimary" android:layout_marginEnd="20dp"/>
+                <RadioButton android:id="@+id/rbFemale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Female" android:textColor="?android:attr/textColorPrimary" />
+            </RadioGroup>
 
-        <Button 
-            android:id="@+id/btnDate" 
-            android:layout_width="match_parent" 
-            android:layout_height="wrap_content" 
-            android:text="Select Event Date" 
-            android:layout_marginTop="12dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="16dp">
+                <ImageView android:id="@+id/ivPreview" android:layout_width="60dp" android:layout_height="60dp" android:src="@android:drawable/ic_menu_camera" android:tint="?android:attr/textColorSecondary" android:padding="8dp" android:background="@drawable/input_background"/>
+                <Button android:id="@+id/btnUpload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Choose Photo" android:layout_marginStart="12dp" android:backgroundTint="?attr/colorSurface" android:textColor="?android:attr/textColorPrimary"/>
+            </LinearLayout>
 
-        <RadioGroup 
-            android:id="@+id/rgGender" 
-            android:layout_width="match_parent" 
-            android:layout_height="wrap_content" 
-            android:orientation="horizontal" 
-            android:layout_marginTop="12dp">
-            <RadioButton 
-                android:id="@+id/rbMale" 
-                android:layout_width="wrap_content" 
-                android:layout_height="wrap_content" 
-                android:text="Male" />
-            <RadioButton 
-                android:id="@+id/rbFemale" 
-                android:layout_width="wrap_content" 
-                android:layout_height="wrap_content" 
-                android:text="Female" />
-        </RadioGroup>
+            <CheckBox android:id="@+id/cbTerms" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="I accept all terms and conditions" android:textColor="?android:attr/textColorSecondary" android:textSize="13sp"/>
 
-        <LinearLayout 
-            android:layout_width="match_parent" 
-            android:layout_height="wrap_content" 
-            android:orientation="horizontal" 
-            android:gravity="center_vertical" 
-            android:layout_marginTop="12dp">
-            <ImageView 
-                android:id="@+id/ivPreview" 
-                android:layout_width="60dp" 
-                android:layout_height="60dp" 
-                android:src="@android:drawable/ic_menu_camera" />
-            <Button 
-                android:id="@+id/btnUpload" 
-                android:layout_width="wrap_content" 
-                android:layout_height="wrap_content" 
-                android:text="Choose Image" 
-                android:layout_marginStart="12dp" />
+            <Button android:id="@+id/btnSubmit" android:layout_width="match_parent" android:layout_height="55dp" android:text="Complete Registration" android:background="@drawable/btn_submit" android:textColor="@color/white" android:layout_marginTop="20dp"/>
         </LinearLayout>
-
-        <CheckBox 
-            android:id="@+id/cbTerms" 
-            android:layout_width="wrap_content" 
-            android:layout_height="wrap_content" 
-            android:text="I Accept Terms and Conditions" 
-            android:layout_marginTop="12dp" />
-
-        <Button 
-            android:id="@+id/btnSubmit" 
-            android:layout_width="match_parent" 
-            android:layout_height="wrap_content" 
-            android:text="Submit Registration" 
-            android:layout_marginTop="20dp" />
-
     </LinearLayout>
 </ScrollView>
